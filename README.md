@@ -1,9 +1,28 @@
 # sales-insights-sql
 
+[![CI](https://github.com/shilpa-angadi/sales-insights-sql/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/sales-insights-sql/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Natural-language questions answered as **SQL** over a synthetic sales database — the generated
 SQL is shown, run, and **graded by whether its results match hand-written gold SQL**. It is a
 deterministic, schema-grounded engine (no LLM, no keys), so it is reproducible and its limits are
 honest: a phrasing it cannot map returns an abstention, not a wrong guess.
+
+## Demo
+
+<img src="assets/demo.svg" alt="sales-insights-sql demo" width="720">
+
+```console
+$ uv run salesql ask "top 5 products by revenue"
+SQL: SELECT p.name AS product, SUM(oi.quantity * p.unit_price) AS revenue FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN customers c ON c.id = o.customer_id GROUP BY p.name ORDER BY revenue DESC LIMIT 5
+  Product 020 | 142905.88
+  Product 022 | 137514.60
+  Product 010 | 136389.22
+  Product 011 | 127129.28
+  Product 013 | 125615.00
+```
+
+Plain English turned into schema-grounded SQL, then executed on the seeded database.
+
 
 ## The database
 
